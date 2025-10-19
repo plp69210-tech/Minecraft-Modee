@@ -1,0 +1,122 @@
+<!doctype html>
+
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WoWo Mods — Minecraft Style</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#8ad0ff;
+      --bg2:#9be07a;
+      --block:#7b4f2a;
+      --accent:#ffd34d;
+      --glass: rgba(255,255,255,0.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family: 'Press Start 2P', monospace;direction:rtl}
+    body{
+      background: linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 70%);
+      display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+    .card{
+      width:980px;max-width:96%;background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border-radius:20px;padding:28px;box-shadow: 0 18px 40px rgba(0,0,0,0.25);backdrop-filter: blur(6px);
+      border:4px solid rgba(0,0,0,0.12);
+      position:relative;overflow:hidden;
+    }
+    /* pixel ground */
+    .ground{
+      position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,#6b4a2a,#3f2b18);
+      display:flex;align-items:flex-end;gap:2px;padding:8px;border-top:6px solid rgba(0,0,0,0.12);
+    }
+    .block{width:48px;height:48px;background:linear-gradient(180deg,#8c5b2e,#5b3a20);box-shadow: inset 0 6px 0 rgba(255,255,255,0.06), 0 6px 0 rgba(0,0,0,0.12);}
+    .title{
+      font-size:48px;color:#ffffff;text-align:center;padding:40px 10px 18px 10px;letter-spacing:2px;text-shadow:0 6px 0 rgba(0,0,0,0.42);
+      display:flex;align-items:center;justify-content:center;gap:18px
+    }
+    .title .logo-block{width:72px;height:72px;background:linear-gradient(180deg,#79c24a,#5aa439);box-shadow:inset 0 6px 0 rgba(255,255,255,0.06);border-radius:8px;display:flex;align-items:center;justify-content:center}
+    .title .logo-block:after{content:'';width:46px;height:46px;background-image:linear-gradient(45deg,#7ee75b,#4ba13a);border-radius:6px;display:block}
+    .minecraft-word{
+      color:#fff;font-size:56px;line-height:1;display:inline-block;padding:12px 18px;background:linear-gradient(180deg,#ffffff10,#ffffff04);border-radius:8px;box-shadow: 0 10px 0 rgba(0,0,0,0.32);
+      transform: translateY(0);transition:transform .25s ease;
+    }
+    .minecraft-word:hover{transform: translateY(-6px) rotate(-2deg)}
+    .subtitle{font-size:12px;color:rgba(255,255,255,0.9);text-align:center;margin-top:6px}
+    .controls{display:flex;gap:12px;justify-content:center;margin-top:22px}
+    .btn{
+      padding:12px 18px;border-radius:12px;border:0;font-family:inherit;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,0.22);transition:transform .12s ease, box-shadow .12s ease;
+      background:linear-gradient(180deg,var(--accent), #ffb20a);color:#1b1b1b;font-weight:700;font-size:12px
+    }
+    .btn.secondary{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.12)}
+    .btn:active{transform:translateY(2px);box-shadow:0 4px 8px rgba(0,0,0,0.2)}
+    .clouds{position:absolute;left:-20%;top:8%;width:140%;height:120px;pointer-events:none;overflow:hidden}
+    .cloud{position:absolute;top:10px;background:rgba(255,255,255,0.85);height:48px;border-radius:40px;filter:blur(0.4px);opacity:0.95}
+    .cloud.c1{left:-10%;width:240px;animation:moveClouds 28s linear infinite}
+    .cloud.c2{left:-30%;width:360px;top:36px;opacity:0.9;animation:moveClouds 38s linear infinite}
+    @keyframes moveClouds{from{transform:translateX(0)}to{transform:translateX(130%)} }
+    /* small features */
+    .info{max-width:780px;margin:18px auto 0 auto;color:rgba(255,255,255,0.92);text-align:center;font-size:12px}
+    .fancy{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px}
+    .pill{background:var(--glass);padding:8px 12px;border-radius:999px;font-size:11px;color:#fff;border:1px solid rgba(255,255,255,0.04)}
+    @media (max-width:560px){.title{font-size:28px}.minecraft-word{font-size:28px}.card{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="clouds" aria-hidden>
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+    </div><div class="title">
+  <div class="logo-block" aria-hidden></div>
+  <div>
+    <div class="minecraft-word">Minecraft</div>
+    <div class="subtitle">موقع مودات — تصميم كارتوني بسيط، جاهز للتطوير</div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn" onclick="playBounce()">تحميل مود تجريبي</button>
+  <button class="btn secondary" onclick="openGallery()">عرض صور المودات</button>
+</div>
+
+<div class="fancy">
+  <div class="pill">نسخة مبسطة</div>
+  <div class="pill">دعم للجوال</div>
+  <div class="pill">قابل للتوسع</div>
+</div>
+
+<div class="info">لو تريد، أقدر أضيف صفحة تحميل لكل مود، تعليقات، نظام تقييم، أو أحولها لـNext.js مع لوحة تحكم—قلّي شنو تريدي أضيف.</div>
+
+<div class="ground" aria-hidden>
+  <!-- decorative pixel blocks -->
+  <div class="block"></div>
+  <div class="block"></div>
+  <div class="block"></div>
+  <div class="block"></div>
+  <div class="block"></div>
+  <div class="block"></div>
+  <div class="block"></div>
+  <div class="block"></div>
+  <div class="block"></div>
+  <div class="block"></div>
+</div>
+
+  </div>  <script>
+    function playBounce(){
+      const el = document.querySelector('.minecraft-word');
+      el.animate([
+        { transform: 'translateY(0) scale(1)' },
+        { transform: 'translateY(-14px) scale(1.06)' },
+        { transform: 'translateY(0) scale(1)' }
+      ], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)'});
+      const a = new Audio('data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=');
+      a.play().catch(()=>{});
+      alert('تم الضغط: تحميل مود تجريبي — هذا مثال تفاعلي فقط.');
+    }
+    function openGallery(){
+      alert('معرض المودات (فارغ الآن) — أقدر أضيف معرض صور وروابط تحميل إذا تحب.');
+    }
+  </script></body>
+</html>
